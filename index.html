@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SPARFIND — Trends &amp; Deals, ehrlich geprüft</title>
 <meta name="description" content="Handverlesene Angebote aus dem Netz: Homeoffice, Haushalt, Technik und mehr. Mit Prüfdatum am Preis, ohne erfundene Rabatte.">
-<meta name="theme-color" content="#0b0d12">
+<meta name="theme-color" content="#3038f5">
 <meta name="p:domain_verify" content="c643b97a528d56a02d20661c6a846236"/>
 
 <!-- Tab-Icon. SVG, damit es in jeder Groesse scharf bleibt; der Emoji-Fallback
@@ -36,347 +36,158 @@
 <script defer src="https://stats.sparfind.de/script.js"
         data-website-id="c202c599-52f7-46c2-97a6-0249b5a80eb5"></script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
 <style>
-/* ══════════════ GRUNDLAGEN ══════════════ */
+@font-face{font-family:Brico;src:url(vendor/brico.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Brico;src:url(vendor/brico-ext.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF}
+:root{--blue:#3038f5;--deep:#111552;--sun:#ffc928;--coral:#ff5b6e;--mint:#35e0a1;--cloud:#f3f4ff;--ink:#111440}
 *{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#0b0d12;
-  --bg-soft:#12151d;
-  --card:#161a24;
-  --card-hi:#1c212d;
-  --line:#252b38;
-  --txt:#eef1f7;
-  --txt-dim:#98a1b3;
-  --txt-faint:#69728a;
-  --accent:#ff5d3b;
-  --accent-2:#ffb03b;
-  --mint:#31d0aa;
-  --violet:#8b7bff;
-  --radius:14px;
-  --radius-lg:22px;
-  --font:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --shadow:0 10px 40px rgba(0,0,0,.45);
-  --maxw:1240px;
-}
-html{scroll-behavior:smooth}
-body{
-  font-family:var(--font);background:var(--bg);color:var(--txt);
-  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Brico,system-ui,sans-serif;background:var(--cloud);color:var(--ink);line-height:1.55;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-button{font-family:var(--font);cursor:pointer;border:none;background:none;color:inherit}
-img{max-width:100%;display:block}
-::selection{background:var(--accent);color:#fff}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+header{position:fixed;top:14px;left:0;right:0;z-index:30}
+.head{display:flex;align-items:center;gap:18px}
+header .head{background:rgba(255,255,255,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:99px;padding:9px 12px 9px 14px;margin:0 auto;max-width:1156px;width:calc(100% - 24px);box-shadow:0 14px 40px -18px rgba(10,12,60,.55)}
+.logo{display:flex;align-items:center;gap:0;font-weight:800;font-size:21px;letter-spacing:-.02em;white-space:nowrap}
+.logo>span+span,.logo span:last-child:not(.logo-mark){color:var(--blue)}
+.logo-mark{margin-right:9px;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--blue);transform:rotate(-8deg)}
+.search{flex:1;position:relative;max-width:430px;margin-left:auto;min-width:0}
+.search svg{position:absolute;left:15px;top:50%;translate:0 -50%;width:17px;height:17px;fill:none;stroke:var(--blue);stroke-width:2.4}
+.search input{width:100%;font:inherit;font-size:16px;border:0;background:var(--cloud);border-radius:99px;padding:11px 16px 11px 42px;color:var(--ink)}
+.head-links{display:flex;gap:6px}
+.hlink{padding:9px 15px;border-radius:99px;font-weight:600;font-size:15px}
+.hlink:hover{background:var(--ink);color:#fff}
 
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+.hero{position:relative;min-height:max(660px,100svh);background:radial-gradient(90% 70% at 72% 55%,#6a70ff 0,transparent 70%),var(--blue);color:#fff;overflow:hidden;display:flex;align-items:center;border-radius:0 0 46px 46px}
+.hero::before{content:"";position:absolute;inset:-2px;background-image:radial-gradient(rgba(255,255,255,.2) 1.5px,transparent 2px);background-size:34px 34px;mask-image:linear-gradient(120deg,transparent 30%,#000);-webkit-mask-image:linear-gradient(120deg,transparent 30%,#000)}
+.hero .wrap{position:relative;width:100%;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:20px;padding-top:100px;padding-bottom:70px}
+h1{font-size:clamp(50px,8.2vw,116px);font-weight:800;line-height:.9;letter-spacing:-.045em;margin-bottom:26px}
+h1 span,h1 em{display:block;font-style:normal}
+h1 em{color:var(--sun)}
+h1 .ch{display:inline-block;will-change:transform}
+.hero p{font-size:clamp(17px,1.5vw,20px);max-width:30em;color:#e4e6ff}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.go,.go2{font:inherit;font-weight:700;font-size:17px;border-radius:99px;padding:16px 28px;border:0;cursor:pointer}
+.go{background:var(--sun);color:var(--ink);box-shadow:0 7px 0 #c99500;transition:transform .12s,box-shadow .12s}
+.go:hover{transform:translateY(-2px);box-shadow:0 9px 0 #c99500}
+.go:active{transform:translateY(6px);box-shadow:0 1px 0 #c99500}
+.go2{background:rgba(255,255,255,.14);color:#fff}
+.go2:hover{background:#fff;color:var(--ink)}
+.hero-stats{display:flex;gap:26px;margin-top:40px;font-size:15px;color:#c9ccff}
+.hero-stats[data-leer]{display:none}
+.hstat .n{font-size:34px;font-weight:800;color:#fff;margin-right:6px}
+#badge-stand{margin-top:14px;font-size:14px;color:#c9ccff;display:flex;align-items:center;gap:9px}
+#badge-stand::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(53,224,161,.7);animation:ping 1.8s infinite}
+@keyframes ping{to{box-shadow:0 0 0 11px rgba(53,224,161,0)}}
+#robot-slot{height:min(64vh,560px);min-height:360px}
 
-/* Fokus sichtbar lassen — Tastaturbedienung darf nicht verschwinden */
-:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px;border-radius:4px}
+.ticker{background:var(--sun);color:var(--ink);transform:rotate(-2deg) scale(1.04);margin:-30px 0 30px;position:relative;z-index:2;overflow:hidden;padding:14px 0;font-weight:800;font-size:clamp(20px,2.6vw,32px);letter-spacing:-.02em;white-space:nowrap}
+.ticker div{display:inline-block;will-change:transform}
+.ticker span{padding:0 22px}
+.ticker i{font-style:normal;color:var(--blue)}
 
-/* ══════════════ HINTERGRUND-LEUCHTEN ══════════════
-   Zwei weiche Farbflächen, die sich langsam bewegen. Reine CSS-Transformation,
-   damit sie auf dem Handy nicht ruckelt. */
-.glow{position:fixed;border-radius:50%;filter:blur(90px);opacity:.4;pointer-events:none;z-index:0}
-.glow-a{width:520px;height:520px;background:radial-gradient(circle,#ff5d3b,transparent 70%);top:-180px;left:-120px;animation:drift-a 22s ease-in-out infinite}
-.glow-b{width:460px;height:460px;background:radial-gradient(circle,#8b7bff,transparent 70%);top:280px;right:-160px;animation:drift-b 26s ease-in-out infinite}
-@keyframes drift-a{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(80px,60px) scale(1.15)}}
-@keyframes drift-b{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-70px,90px) scale(1.1)}}
-
-/* ══════════════ KOPFZEILE ══════════════ */
-header{
-  position:sticky;top:0;z-index:100;
-  background:rgba(11,13,18,.82);backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line);
-}
-.head{display:flex;align-items:center;gap:18px;height:68px}
-.logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:22px;letter-spacing:-.6px;flex-shrink:0}
-.logo-mark{
-  width:34px;height:34px;border-radius:10px;flex-shrink:0;
-  background:linear-gradient(135deg,var(--accent),var(--accent-2));
-  display:flex;align-items:center;justify-content:center;font-size:17px;
-  box-shadow:0 4px 14px rgba(255,93,59,.4);
-}
-.logo span{color:var(--accent)}
-
-.search{
-  flex:1;min-width:0;max-width:460px;display:flex;align-items:center;gap:9px;
-  background:var(--card);border:1px solid var(--line);border-radius:11px;
-  padding:0 14px;height:42px;transition:border-color .2s,box-shadow .2s;
-}
-.search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,93,59,.14)}
-.search input{
-  flex:1;min-width:0;background:none;border:none;outline:none;color:var(--txt);
-  font-size:14.5px;font-family:var(--font);
-}
-.search input::placeholder{color:var(--txt-faint)}
-.search svg{width:17px;height:17px;stroke:var(--txt-faint);fill:none;stroke-width:2;flex-shrink:0}
-
-.head-links{margin-left:auto;display:flex;gap:6px;align-items:center}
-.hlink{padding:8px 14px;border-radius:9px;font-size:14px;font-weight:500;color:var(--txt-dim);transition:.18s}
-.hlink:hover{background:var(--card);color:var(--txt)}
-
-/* ══════════════ HERO ══════════════ */
-.hero{position:relative;z-index:1;padding:76px 0 56px;text-align:center}
-.badge-live{
-  display:inline-flex;align-items:center;gap:8px;
-  background:rgba(49,208,170,.1);border:1px solid rgba(49,208,170,.3);
-  color:var(--mint);padding:7px 15px;border-radius:99px;
-  font-size:12.5px;font-weight:600;letter-spacing:.4px;margin-bottom:22px;
-}
-.pulse{width:7px;height:7px;border-radius:50%;background:var(--mint);animation:pulse 2s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
-
-.hero h1{
-  font-size:clamp(38px,7vw,68px);font-weight:900;line-height:1.04;
-  letter-spacing:-2.2px;margin-bottom:20px;
-}
-.hero h1 em{
-  font-style:normal;
-  background:linear-gradient(120deg,var(--accent),var(--accent-2) 55%,var(--mint));
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  background-size:200% auto;animation:shimmer 6s linear infinite;
-}
-@keyframes shimmer{to{background-position:200% center}}
-.hero p{font-size:clamp(15px,2.2vw,18.5px);color:var(--txt-dim);max-width:600px;margin:0 auto 30px}
-
-.hero-stats{display:flex;justify-content:center;gap:44px;flex-wrap:wrap;margin-top:8px}
-
-/* ══════════════ LAUFBAND ══════════════
-   Die staerksten Rabatte wandern oben durch. Kein Video: ein Video waere ein
-   Megabyte schwer, muesste bei jedem neuen Produkt neu gerendert werden und
-   wuerde auf dem Handy erst nach dem Rest laden. Das hier baut sich aus
-   deals.js selbst auf — neues Produkt rein, Band aktualisiert sich.
-   Die Bilder kommen aus bilder/thumbs (25 kB statt 110 kB), weil das Band
-   ueber der Falz liegt und sofort laedt. */
-.band{position:relative;z-index:1;margin:2px 0 30px;overflow:hidden;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
-  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-.band-kopf{display:flex;align-items:center;gap:9px;justify-content:center;
-  font-size:12.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
-  color:var(--txt-faint);margin-bottom:13px}
-.band-punkt{width:6px;height:6px;border-radius:50%;background:var(--accent);
-  animation:pulse 2s ease-in-out infinite}
-.band-spur{display:flex;gap:12px;width:max-content;animation:band 60s linear infinite}
+section{margin-top:44px}section.hero{margin-top:0}
+.band-kopf{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;margin-bottom:12px}
+.band-punkt{width:10px;height:10px;border-radius:50%;background:var(--coral)}
+.band{overflow:hidden}
+.band-spur{display:flex;gap:12px;width:max-content;animation:lauf 40s linear infinite}
 .band:hover .band-spur{animation-play-state:paused}
-@keyframes band{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes lauf{to{transform:translateX(calc(-50% - 6px))}}
+.bd{display:flex;gap:12px;align-items:center;width:290px;background:#fff;border-radius:22px;padding:10px}
+.bd img{width:64px;height:64px;border-radius:14px;object-fit:cover}
+.bd-txt{display:flex;flex-direction:column;min-width:0;font-size:14px}
+.bd-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bd-now{font-weight:800;margin-right:9px}.bd-off{color:var(--coral);font-weight:800}
 
-.bd{display:flex;align-items:center;gap:11px;flex-shrink:0;width:262px;
-  background:var(--card);border:1px solid var(--line);border-radius:13px;
-  padding:9px 13px 9px 9px;transition:border-color .2s,transform .2s}
-.bd:hover{border-color:var(--accent);transform:translateY(-2px)}
-.bd img{width:52px;height:52px;border-radius:9px;object-fit:cover;flex-shrink:0;background:var(--bg-soft)}
-.bd-txt{min-width:0;flex:1}
-.bd-t{font-size:12.5px;line-height:1.3;color:var(--txt-dim);
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.bd-p{display:flex;align-items:baseline;gap:7px;margin-top:3px}
-.bd-now{font-size:15px;font-weight:800;letter-spacing:-.4px}
-.bd-off{font-size:11px;font-weight:800;color:#fff;background:var(--accent);
-  padding:2px 6px;border-radius:5px}
+.cat-row{display:flex;gap:9px;overflow-x:auto;padding:4px 0}
+.cat{font:inherit;font-weight:700;border:0;background:#fff;color:var(--ink);border-radius:99px;padding:12px 19px;cursor:pointer;white-space:nowrap;display:flex;gap:8px}
+.cat[aria-selected=true]{background:var(--ink);color:#fff}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:18px}
+h2{font-size:clamp(30px,4.6vw,58px);font-weight:800;letter-spacing:-.035em;line-height:1}
+.count{font-weight:700;color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;perspective:1100px}
+.card{background:#fff;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 26px 40px -30px rgba(20,24,100,.5);opacity:0;translate:0 26px;transition:opacity .5s,translate .5s cubic-bezier(.2,1.5,.4,1);transform-style:preserve-3d}
+.card.in{opacity:1;translate:0 0}
+.card.flash{outline:5px solid var(--coral);outline-offset:3px}
+.card-img{position:relative;aspect-ratio:4/3;background:#e8e9ff}
+.card-img img{width:100%;height:100%;object-fit:cover}
+.card-img.empty{display:grid;place-items:center}.ph{font-size:52px;color:var(--blue)}
+.tag-shop,.tag-off,.tag-ad{position:absolute;border-radius:99px;font-size:12px;font-weight:700;padding:4px 11px}
+.tag-shop{top:12px;left:12px;color:#fff}.tag-off{top:12px;right:12px;background:var(--sun);font-size:15px}
+.tag-ad{bottom:10px;left:12px;background:rgba(255,255,255,.9)}
+.card-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:9px;flex:1}
+.card-title{font-size:18px;line-height:1.25}.card-note{font-size:14px;color:#555a86}
+.proof{display:flex;gap:12px;font-size:13px}.stars{color:#c98a00}
+.price-row{display:flex;gap:10px;align-items:baseline;margin-top:auto}
+.p-now{font-size:27px;font-weight:800}.p-old{text-decoration:line-through;color:#8a8eb0}.p-uvp,.p-ask{font-size:13px;color:#6a6f99}
+.cta{background:var(--blue);color:#fff;text-align:center;border-radius:99px;padding:12px;font-weight:700}
+.card:hover .cta{background:var(--ink)}
+.empty-state{grid-column:1/-1;background:var(--ink);color:#fff;border-radius:34px;text-align:center;padding:64px 24px}
+.empty-state .ico{font-size:46px}.empty-state h3{font-size:30px;margin:6px 0}
+.empty-state p{color:#c4c7f0}
+.empty-state button{margin-top:18px;font:inherit;font-weight:700;border:0;border-radius:99px;padding:12px 22px;background:var(--sun);cursor:pointer}
 
-/* Wer Bewegung abgestellt hat, bekommt keine: dann steht das Band still und
-   laesst sich von Hand schieben. */
-@media (prefers-reduced-motion:reduce){
-  .band{-webkit-mask-image:none;mask-image:none;overflow-x:auto}
-  .band-spur{animation:none;width:auto}
-  .band-punkt{animation:none}
-}
+.klartext{background:#fff;border-radius:34px;padding:clamp(24px,4vw,46px);display:flex;gap:22px}
+.kt-icon{flex:none;width:52px;height:52px;border-radius:50%;background:var(--mint);display:grid;place-items:center;font-weight:800;font-size:26px}
+.klartext h2{font-size:clamp(25px,3vw,36px);margin-bottom:14px}
+.klartext p{max-width:68ch;margin-top:10px;color:#3b406e}
+.honest h2{margin-bottom:18px}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.rules>div{border-radius:30px;padding:26px 22px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--sun)}
+.rules>div:nth-child(2){background:var(--coral);color:#2a0008}
+.rules>div:nth-child(3){background:var(--mint)}
+.rules>div:nth-child(4){background:var(--blue);color:#fff}
+.rules b{display:block;font-size:24px;line-height:1.05;margin-bottom:8px;letter-spacing:-.02em}
 
-/* Klartext-Hinweis: sichtbar, aber nicht schreiend. Er soll gelesen und
-   geglaubt werden, nicht weggeklickt — also ruhige Farben statt Alarmrot. */
-.klartext{display:flex;gap:16px;align-items:flex-start;background:var(--bg-soft);
-  border:1px solid var(--line);border-left:3px solid var(--accent);
-  border-radius:14px;padding:22px 24px;margin:6px 0 34px}
-/* width UND height: in der mobilen Spaltenrichtung wird flex-basis zur Hoehe,
-   die Breite faellt sonst auf die Textbreite zurueck — aus dem Kreis wird ein
-   duennes Oval. */
-.kt-icon{flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;
-  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;
-  font-style:italic;margin-top:2px}
-.kt-text h2{font-size:16.5px;font-weight:800;letter-spacing:-.3px;margin:0 0 8px}
-.kt-text p{color:var(--txt-dim);font-size:14.2px;line-height:1.65;margin:0 0 9px}
-.kt-text p:last-child{margin-bottom:0}
-.kt-text strong{color:var(--txt);font-weight:600}
-.hstat .n{font-size:27px;font-weight:800;letter-spacing:-.8px}
-.hstat .l{font-size:12.5px;color:var(--txt-faint);margin-top:1px}
+footer{background:var(--deep);color:#c4c7f0;margin-top:80px;border-radius:46px 46px 0 0;padding:54px 0 130px}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:26px}
+.foot .logo{color:#fff}.foot .logo span:last-child:not(.logo-mark){color:var(--sun)}
+.foot-brand p{max-width:40ch;margin-top:12px}
+.foot-col{display:flex;flex-direction:column;gap:8px}.foot-col h4{color:#fff}
+.foot-legal{margin-top:34px;font-size:13px;max-width:1200px}
 
-/* ══════════════ KATEGORIEN ══════════════ */
-.cats{position:relative;z-index:1;padding:10px 0 34px}
-.cat-row{display:flex;gap:9px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
-.cat-row::-webkit-scrollbar{display:none}
-.cat{
-  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;flex-shrink:0;
-  background:var(--card);border:1px solid var(--line);
-  padding:9px 17px;border-radius:99px;font-size:14px;font-weight:500;
-  color:var(--txt-dim);transition:.2s;
-}
-.cat:hover{border-color:var(--txt-faint);color:var(--txt);transform:translateY(-1px)}
-.cat[aria-selected="true"]{
-  background:linear-gradient(135deg,var(--accent),var(--accent-2));
-  border-color:transparent;color:#fff;font-weight:600;
-  box-shadow:0 5px 18px rgba(255,93,59,.32);
-}
+#fuchs{position:fixed;left:0;top:0;z-index:21;width:0;height:0}
+#fuchs[hidden]{display:none}
+#fuchs::before{content:"";position:absolute;left:0;top:-9px;translate:-50% 0;width:var(--schatten,200px);height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(10,12,60,.4),transparent)}
+#bot-hit{position:absolute;left:0;bottom:0;background:none;border:0;padding:0;cursor:pointer;transform-origin:50% 100%;-webkit-tap-highlight-color:transparent}
+#bot-hit img{position:absolute;left:50%;bottom:0;translate:-50% 0;width:auto;max-width:none;opacity:0;pointer-events:none;filter:drop-shadow(0 12px 14px rgba(10,12,60,.28))}
+#bot-hit img.an{opacity:1}
+#robot-slot{position:relative;perspective:700px}
+.podest{position:absolute;left:50%;bottom:4%;translate:-50% 0;width:min(92%,440px);aspect-ratio:4.2/1;border-radius:50%;background:linear-gradient(#ffd75e,#f2b200);box-shadow:0 16px 0 #c99500,0 34px 40px rgba(8,10,60,.45)}
+.podest::after{content:"";position:absolute;inset:-12% -8%;border:3px solid rgba(255,255,255,.75);border-radius:50%}
+.muenze{position:absolute;z-index:1;width:66px;height:66px;border-radius:50%;border:0;cursor:pointer;font:800 34px Brico,sans-serif;color:var(--ink);background:var(--sun);box-shadow:inset 0 0 0 5px rgba(255,255,255,.6),6px 6px 0 rgba(0,0,0,.18);animation:schweb 3.4s ease-in-out infinite}
+.muenze:nth-of-type(1){left:4%;top:24%}
+.muenze:nth-of-type(2){right:5%;top:12%;background:var(--mint);width:52px;height:52px;font-size:27px;animation-delay:-1.1s}
+.muenze:nth-of-type(3){right:2%;top:66%;background:var(--coral);animation-delay:-2.2s}
+.muenze:nth-of-type(4){left:8%;top:72%;width:46px;height:46px;font-size:23px;animation-delay:-.6s}
+@keyframes schweb{50%{translate:0 -16px;transform:rotate(9deg)}}
+@media(max-width:860px){.muenze{width:44px;height:44px;font-size:22px}.podest{bottom:11%}.muenze:nth-of-type(n+2){width:36px;height:36px;font-size:19px}}
+#bubble{position:fixed;z-index:22;width:min(270px,calc(100vw - 24px));background:#fff;color:var(--ink);border-radius:24px;padding:16px 18px;box-shadow:0 24px 60px -18px rgba(8,10,60,.55);transform-origin:50% 100%;scale:0;opacity:0;visibility:hidden;transition:scale .35s cubic-bezier(.2,1.7,.4,1),opacity .2s,visibility .35s}
+#bubble.on{scale:1;opacity:1;visibility:visible}
+#bubble b{display:block;font-size:19px;line-height:1.15}
+#bubble span{display:block;font-size:14px;color:#4a4f7d;margin-top:4px}
+#bubble a{display:block;margin-top:11px;background:var(--coral);color:#fff;text-align:center;border-radius:99px;padding:11px;font-weight:800}
+#bubble small{display:block;text-align:center;font-size:11px;color:#8388ad;margin-top:6px}
+#bot-toggle{position:fixed;left:12px;bottom:12px;z-index:23;font:inherit;font-size:13px;font-weight:700;border:0;border-radius:99px;padding:9px 14px;background:#fff;color:var(--ink);box-shadow:0 8px 24px -10px rgba(8,10,60,.6);cursor:pointer}
 
-/* ══════════════ DEAL-RASTER ══════════════ */
-.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:22px;position:relative;z-index:1}
-.section-head h2{font-size:25px;font-weight:800;letter-spacing:-.8px}
-.count{font-size:13.5px;color:var(--txt-faint)}
-
-.grid{
-  position:relative;z-index:1;
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:18px;
-  padding-bottom:60px;
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:104px;padding-bottom:64px;gap:0}
+  #robot-slot{height:360px;min-height:0;grid-row:2}
+  .hero .copy{display:contents}
+  h1{grid-row:1;margin-bottom:0}
+  .hero p{grid-row:3;margin-top:20px}.actions{grid-row:4;margin-top:22px}.hero-stats{grid-row:5}#badge-stand{grid-row:6}
+  .head-links{display:none}.logo{font-size:17px}
+  .rules{grid-template-columns:1fr 1fr}.foot{grid-template-columns:1fr}.klartext{flex-direction:column}
 }
-
-.card{
-  background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
-  overflow:hidden;display:flex;flex-direction:column;position:relative;
-  transition:transform .26s cubic-bezier(.2,.8,.3,1),border-color .26s,box-shadow .26s;
-  /* Start-Zustand der Einblend-Animation */
-  opacity:0;transform:translateY(22px);
-}
-.card.in{opacity:1;transform:none}
-.card:hover{transform:translateY(-5px);border-color:#3a4256;box-shadow:var(--shadow)}
-
-.card-img{
-  aspect-ratio:1/1;background:var(--bg-soft);position:relative;overflow:hidden;
-  display:flex;align-items:center;justify-content:center;
-}
-.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.3,1)}
-.card:hover .card-img img{transform:scale(1.07)}
-/* Platzhalter, solange kein echtes Produktfoto vorliegt */
-.card-img.empty::after{
-  content:'';position:absolute;inset:0;
-  background:
-    radial-gradient(circle at 30% 30%,rgba(255,93,59,.16),transparent 60%),
-    radial-gradient(circle at 70% 70%,rgba(139,123,255,.16),transparent 60%),
-    repeating-linear-gradient(45deg,transparent 0 12px,rgba(255,255,255,.02) 12px 24px);
-}
-.card-img .ph{position:relative;z-index:1;font-size:36px;opacity:.5}
-
-.tag-shop{
-  position:absolute;top:11px;left:11px;z-index:2;
-  padding:4px 10px;border-radius:7px;font-size:11px;font-weight:700;
-  letter-spacing:.3px;color:#fff;backdrop-filter:blur(6px);
-}
-.tag-off{
-  position:absolute;top:11px;right:11px;z-index:2;
-  background:var(--accent);color:#fff;padding:4px 10px;border-radius:7px;
-  font-size:12px;font-weight:800;
-}
-.tag-ad{
-  position:absolute;bottom:11px;right:11px;z-index:2;
-  background:rgba(0,0,0,.62);backdrop-filter:blur(6px);
-  color:#cfd5e2;padding:3px 8px;border-radius:6px;
-  font-size:10px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;
-}
-
-.card-body{padding:15px 16px 17px;display:flex;flex-direction:column;flex:1;gap:9px}
-.card-title{font-size:14.8px;font-weight:600;line-height:1.38;letter-spacing:-.2px}
-.card-note{font-size:12.8px;color:var(--txt-faint);line-height:1.5}
-
-.proof{display:flex;align-items:center;gap:10px;font-size:12.3px;color:var(--txt-dim);flex-wrap:wrap}
-.proof b{color:var(--mint);font-weight:700}
-.stars{color:var(--accent-2);letter-spacing:.5px}
-
-.price-row{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-top:auto;padding-top:5px}
-.p-now{font-size:21px;font-weight:800;letter-spacing:-.7px}
-.p-old{font-size:13.5px;color:var(--txt-faint);text-decoration:line-through}
-/* Die UVP traegt ihr Label sichtbar mit: durchgestrichen allein wuerde sie
-   wie ein frueherer Verkaufspreis aussehen, und das war sie nie. */
-.p-uvp{font-size:13px;color:var(--txt-faint)}
-.p-ask{font-size:14.5px;font-weight:600;color:var(--txt-dim)}
-
-.cta{
-  display:flex;align-items:center;justify-content:center;gap:7px;
-  background:var(--card-hi);border:1px solid var(--line);
-  padding:11px;border-radius:11px;font-size:13.8px;font-weight:700;
-  transition:.2s;margin-top:4px;
-}
-.card:hover .cta{background:linear-gradient(135deg,var(--accent),var(--accent-2));border-color:transparent;color:#fff}
-.cta .arr{transition:transform .2s}
-.card:hover .cta .arr{transform:translateX(3px)}
-
-/* ══════════════ LEERZUSTAND ══════════════ */
-.empty-state{
-  grid-column:1/-1;text-align:center;padding:70px 24px;
-  border:1px dashed var(--line);border-radius:var(--radius-lg);color:var(--txt-dim);
-}
-.empty-state .ico{font-size:42px;margin-bottom:14px;opacity:.6}
-.empty-state h3{font-size:19px;font-weight:700;color:var(--txt);margin-bottom:7px}
-.empty-state button{
-  margin-top:16px;background:var(--accent);color:#fff;
-  padding:10px 22px;border-radius:10px;font-weight:700;font-size:14px;
-}
-
-/* ══════════════ TRANSPARENZ-STREIFEN ══════════════ */
-.honest{
-  position:relative;z-index:1;margin:0 0 60px;
-  background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius-lg);
-  padding:34px 30px;
-}
-.honest h2{font-size:21px;font-weight:800;margin-bottom:8px;letter-spacing:-.5px}
-.honest > p{color:var(--txt-dim);font-size:14.5px;max-width:660px;margin-bottom:22px}
-.honest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:18px}
-.hitem{display:flex;gap:12px;align-items:flex-start}
-.hitem .i{
-  width:34px;height:34px;flex-shrink:0;border-radius:10px;
-  background:var(--card);border:1px solid var(--line);
-  display:flex;align-items:center;justify-content:center;font-size:16px;
-}
-.hitem strong{display:block;font-size:14px;margin-bottom:2px}
-.hitem span{font-size:12.8px;color:var(--txt-faint);line-height:1.5}
-
-/* ══════════════ FUSSZEILE ══════════════ */
-footer{border-top:1px solid var(--line);background:var(--bg-soft);position:relative;z-index:1}
-.foot{display:flex;justify-content:space-between;gap:34px;flex-wrap:wrap;padding:44px 0 22px}
-.foot-brand{max-width:330px}
-.foot-brand p{font-size:13.3px;color:var(--txt-faint);margin-top:11px;line-height:1.65}
-.foot-col h4{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--txt-faint);margin-bottom:13px}
-.foot-col a{display:block;font-size:13.8px;color:var(--txt-dim);padding:5px 0;transition:color .18s}
-.foot-col a:hover{color:var(--accent)}
-.foot-legal{
-  border-top:1px solid var(--line);padding:18px 0 30px;
-  font-size:12.3px;color:var(--txt-faint);line-height:1.7;
-}
-
-/* ══════════════ MOBIL ══════════════ */
-@media(max-width:760px){
-  .head{height:60px;gap:12px}
-  .search{max-width:none}
-  .head-links{display:none}
-  .klartext{flex-direction:column;gap:14px;padding:20px 18px}
-  .bd{width:228px}
-  .hero{padding:52px 0 40px}
-  .hero-stats{gap:30px}
-  .grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:13px}
-  .card-body{padding:12px 13px 14px;gap:7px}
-  .card-title{font-size:13.6px}
-  .card-note{display:none}
-  .p-now{font-size:18px}
-  .glow{opacity:.28}
-  .honest{padding:26px 20px}
-}
-
-/* Wer Bewegung reduziert haben will, bekommt sie nicht aufgezwungen. */
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .card{opacity:1;transform:none}
-  html{scroll-behavior:auto}
-}
+@media(max-width:520px){.rules{grid-template-columns:1fr}.rules>div{min-height:0}.logo{font-size:15px}.logo-mark{width:32px;height:32px;margin-right:6px}.head{gap:10px}.hstat .n{font-size:26px}.hero-stats{gap:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;translate:0 0}}
 </style>
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://sparfind.de/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"SPARFIND","url":"https://sparfind.de/","description":"Handverlesene Angebote aus dem Netz: Homeoffice, Haushalt, Technik und mehr. Mit Prüfdatum am Preis, ohne erfundene Rabatte."}</script>
 </head>
 <body>
-
-<div class="glow glow-a" aria-hidden="true"></div>
-<div class="glow glow-b" aria-hidden="true"></div>
 
 <header>
   <div class="wrap head">
@@ -396,16 +207,20 @@ footer{border-top:1px solid var(--line);background:var(--bg-soft);position:relat
 </header>
 
 <main>
-  <section class="hero wrap">
-    <div class="badge-live"><span class="pulse" aria-hidden="true"></span><span id="badge-stand">Preise geprüft</span></div>
-    <h1><span id="hero-t1">Trends finden.</span><br><em id="hero-t2">Clever sparen.</em></h1>
-    <p id="hero-intro">Handverlesene Angebote aus dem Netz — geprüfte Preise mit Datum, ohne erfundene Rabatte und ohne künstlichen Countdown.</p>
-    <div class="hero-stats">
-      <div class="hstat"><div class="n" id="stat-deals">0</div><div class="l">geprüfte Deals</div></div>
-      <div class="hstat"><div class="n" id="stat-cats">0</div><div class="l">Kategorien</div></div>
-      <div class="hstat"><div class="n" id="stat-shops">0</div><div class="l">Händler</div></div>
+  <section class="hero" id="hero">
+    <div class="wrap">
+      <div class="copy">
+        <h1><span id="hero-t1">Trends finden.</span><em id="hero-t2">Clever sparen.</em></h1>
+        <p id="hero-intro">Handverlesene Angebote aus dem Netz — geprüfte Preise mit Datum, ohne erfundene Rabatte und ohne künstlichen Countdown.</p>
+        <div class="actions"><a class="go" href="#deals">Angebote ansehen</a><button type="button" class="go2" id="ask">Frag den Fuchs</button></div>
+        <div class="hero-stats" id="stats"><div class="hstat"><span class="n" id="stat-deals">0</span>Deals</div><div class="hstat"><span class="n" id="stat-cats">0</span>Kategorien</div><div class="hstat"><span class="n" id="stat-shops">0</span>Händler</div></div>
+        <div id="badge-stand">Unser Fuchs sucht neue Angebote</div>
+      </div>
+      <div id="robot-slot"><div class="podest" aria-hidden="true"></div><button type="button" class="muenze" aria-label="Konfetti">%</button><button type="button" class="muenze" aria-label="Konfetti">€</button><button type="button" class="muenze" aria-label="Konfetti">%</button><button type="button" class="muenze" aria-label="Konfetti">€</button></div>
     </div>
   </section>
+
+  <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
 
   <!-- Laufband: fuellt sich aus deals.js, siehe bandFuellen() weiter unten. -->
   <section class="wrap" aria-label="Aktuelle Rabatte">
@@ -413,6 +228,18 @@ footer{border-top:1px solid var(--line);background:var(--bg-soft);position:relat
       <div class="band-kopf"><span class="band-punkt" aria-hidden="true"></span>Die groessten Rabatte gerade</div>
       <div class="band-spur" id="band-spur"></div>
     </div>
+  </section>
+
+  <section class="cats wrap">
+    <div class="cat-row" id="cats" role="tablist" aria-label="Kategorien"></div>
+  </section>
+
+  <section class="wrap" id="deals">
+    <div class="section-head">
+      <h2 id="grid-title">Aktuelle Deals</h2>
+      <span class="count" id="grid-count"></span>
+    </div>
+    <div class="grid" id="grid"></div>
   </section>
 
   <!--
@@ -446,42 +273,9 @@ footer{border-top:1px solid var(--line);background:var(--bg-soft);position:relat
     </aside>
   </section>
 
-  <section class="cats wrap">
-    <div class="cat-row" id="cats" role="tablist" aria-label="Kategorien"></div>
-  </section>
-
-  <section class="wrap" id="deals">
-    <div class="section-head">
-      <h2 id="grid-title">Aktuelle Deals</h2>
-      <span class="count" id="grid-count"></span>
-    </div>
-    <div class="grid" id="grid"></div>
-  </section>
-
-  <section class="wrap" id="transparenz">
-    <div class="honest">
-      <h2>Wie wir arbeiten</h2>
-      <p>SPARFIND verdient an Partnerlinks. Damit das für dich fair bleibt, halten wir uns an vier Regeln — und schreiben sie hier hin, statt sie im Kleingedruckten zu verstecken.</p>
-      <div class="honest-grid">
-        <div class="hitem">
-          <div class="i" aria-hidden="true">📊</div>
-          <div><strong>Nur belegte Zahlen</strong><span>Verkaufszahlen und Bewertungen zeigen wir nur, wenn der Händler sie selbst angibt. Erfunden wird nichts — fehlt eine Angabe, bleibt sie weg.</span></div>
-        </div>
-        <div class="hitem">
-          <div class="i" aria-hidden="true">🏷️</div>
-          <div><strong>Keine Fantasie-Rabatte</strong><span>Ein Prozent-Badge gibt es nur, wenn der Streichpreis beim Händler wirklich steht.</span></div>
-        </div>
-        <div class="hitem">
-          <div class="i" aria-hidden="true">🕐</div>
-          <div><strong>Preis mit Prüfdatum</strong><span>Geprüft heißt: Preis, Vergleichspreis und Verfügbarkeit beim Händler nachgesehen — nicht, dass wir das Produkt selbst getestet hätten. Das Datum der letzten Prüfung steht oben auf der Seite.</span></div>
-        </div>
-        <div class="hitem">
-          <div class="i" aria-hidden="true">🤝</div>
-          <div><strong>Werbung ist markiert</strong><span>Jeder Partnerlink ist gekennzeichnet. Für dich wird nichts teurer.</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <section class="wrap honest" id="transparenz"><h2>Unsere vier Regeln</h2><div class="rules">
+<div><b>Nur belegte Zahlen</b>Was der Händler nicht angibt, lassen wir weg.</div><div><b>Keine Fantasie-Rabatte</b>Prozente gibt es nur bei echtem Streichpreis.</div>
+<div><b>Preis mit Prüfdatum</b>Beim Händler nachgesehen, nicht selbst getestet.</div><div><b>Werbung ist markiert</b>Für dich wird nichts teurer.</div></div></section>
 </main>
 
 <footer>
@@ -653,8 +447,8 @@ function seiteAufbauen(){
         <div class="empty-state">
           <div class="ico" aria-hidden="true">🔍</div>
           <h3>Hier ist gerade nichts</h3>
-          <p>${q ? 'Für „' + esc(q) + '“ haben wir keinen Treffer.' : 'In dieser Kategorie sammeln wir noch.'}</p>
-          <button type="button" id="reset">Alle Deals zeigen</button>
+          <p>${q ? 'Für „' + esc(q) + '“ haben wir keinen Treffer.' : 'Gerade prüfen wir neue Angebote. Schau bald wieder vorbei.'}</p>
+          <button type="button" id="reset"${DEALS.length?'':' hidden'}>Alle Deals zeigen</button>
         </div>`;
       $('#reset').addEventListener('click', () => {
         $('#q').value = ''; activeCat = 'alle';
@@ -773,6 +567,7 @@ function seiteAufbauen(){
 
   $('#yr').textContent = new Date().getFullYear();
   render();
+  window.dispatchEvent(new Event("deals-ready"));
 }
 
 /* Produkte aus dem Admin-Panel (content/produkte.json) kommen zu denen aus
@@ -800,5 +595,14 @@ fetch('content/produkte.json', { cache: 'no-cache' })
   .catch(() => {})
   .then(seiteAufbauen);
 </script>
+<div id="fuchs"><button type="button" id="bot-hit" aria-label="Fuchs antippen: Angebot suchen"></button></div>
+<div id="bubble" role="status"></div>
+<button type="button" id="bot-toggle" hidden>Fuchs ausblenden</button>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="vendor/confetti.browser.js"></script>
+<script src="fx.js"></script>
+<script src="agent.js"></script>
 </body>
 </html>
