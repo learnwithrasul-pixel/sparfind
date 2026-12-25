@@ -590,6 +590,18 @@ function seiteAufbauen(){
     if (d.sold)   proof.push(`<span><b>${d.sold.toLocaleString('de-DE')}+</b> verkauft</span>`);
     if (d.rating) proof.push(`<span class="stars">★ ${String(d.rating).replace('.',',')}</span>`);
 
+    if (d.test){
+      return `
+    <div class="card" data-cat="${esc(d.category)}" data-search="${esc(d.title.toLowerCase())}">
+      <div class="card-img${d.image ? '' : ' empty'}">${media}</div>
+      <div class="card-body">
+        <h3 class="card-title">${esc(d.title)}</h3>
+        <div class="price-row">${priceBlock}</div>
+        <span class="cta">${d.inStock ? 'Test – nicht bestellbar' : 'Nicht auf Lager'}</span>
+      </div>
+    </div>`;
+    }
+
     return `
     <a class="card" href="${esc(dealUrl(d))}" target="_blank" rel="sponsored nofollow noopener"
        data-cat="${esc(d.category)}" data-search="${esc((d.title+' '+(d.note||'')+' '+shop.name).toLowerCase())}"
@@ -777,6 +789,13 @@ fetch('content/produkte.json', { cache: 'no-cache' })
         price: typeof p.price === 'number' ? p.price : null,
       }));
     });
+  })
+  .catch(() => {})
+  /* Artikel aus dem eigenen Verwaltungspanel (content/panel.json). */
+  .then(() => fetch('content/panel.json', { cache: 'no-cache' }))
+  .then(r => r.ok ? r.json() : null)
+  .then(c => {
+    ((c && c.items) || []).forEach(p => DEALS.push(Object.assign({ merchant: 'Test', url: '#' }, p)));
   })
   .catch(() => {})
   .then(seiteAufbauen);
