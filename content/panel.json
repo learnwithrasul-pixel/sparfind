@@ -1,16 +1,6 @@
 {
  "items": [
   {
-   "id": "p-1469357de8",
-   "title": "Testartikel – Kochtopf 28 cm mit Glasdeckel",
-   "category": "kueche",
-   "price": 350,
-   "image": "https://i.ebayimg.com/images/g/nGEAAeSwx8pqLnpN/s-l1600.webp",
-   "inStock": true,
-   "test": true,
-   "checkedAt": "2026-12-25"
-  },
-  {
    "id": "p-02220ae275",
    "title": "Testartikel – Schminktisch mit großem Spiegel",
    "category": "haushalt",
