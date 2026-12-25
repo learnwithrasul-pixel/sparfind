@@ -16,7 +16,7 @@
    "category": "haushalt",
    "price": 1800,
    "image": "https://i.ebayimg.com/images/g/gK4AAeSwxsNqOvgv/s-l1600.webp",
-   "inStock": false,
+   "inStock": true,
    "test": true,
    "checkedAt": "2026-12-25"
   }
