@@ -141,6 +141,7 @@
     
 
     for (var n in bilder) bilder[n].style.height = h * HOEHE[n] + 'px';
+    var w = document.querySelector('.schritte'); if (w) { var q = w.getBoundingClientRect(); fuchs.style.visibility = q.top < H * .8 && q.bottom > H * .35 ? 'hidden' : ''; if (fuchs.style.visibility) weg(); }
     fuchs.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
     knopf.style.transform = 'translate(-50%,' + (-hops) + 'px) rotate(' + neig + 'deg) scale(' + blick + ',' + atem + ')';
     knopf.style.width = h * .9 + 'px'; knopf.style.height = h + 'px';

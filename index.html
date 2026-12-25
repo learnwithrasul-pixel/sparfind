@@ -183,6 +183,7 @@ footer{background:var(--deep);color:#c4c7f0;margin-top:80px;border-radius:46px 4
 @media(max-width:520px){.rules{grid-template-columns:1fr}.rules>div{min-height:0}.logo{font-size:15px}.logo-mark{width:32px;height:32px;margin-right:6px}.head{gap:10px}.hstat .n{font-size:26px}.hero-stats{gap:16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;translate:0 0}}
 </style>
+<link rel="stylesheet" href="lebendig.css">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://sparfind.de/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"SPARFIND","url":"https://sparfind.de/","description":"Handverlesene Angebote aus dem Netz: Homeoffice, Haushalt, Technik und mehr. Mit Prüfdatum am Preis, ohne erfundene Rabatte."}</script>
@@ -273,11 +274,21 @@ footer{background:var(--deep);color:#c4c7f0;margin-top:80px;border-radius:46px 4
     </aside>
   </section>
 
+  <section class="wrap schritte" aria-labelledby="weg-titel">
+    <h2 id="weg-titel">So arbeitet dein Spar-Fuchs</h2>
+    <div class="weg">
+      <div class="halt"><span class="nr">1</span><div class="bild"><img src="fuchs/geht.webp" alt="" loading="lazy"></div><h3>Er sucht</h3><p>Der Fuchs schaut sich bei den Händlern nach Angeboten um.</p></div>
+      <div class="halt"><span class="nr">2</span><div class="bild"><img src="fuchs/sitzt.webp" alt="" loading="lazy"></div><h3>Er prüft</h3><p>Preis und Prüfdatum kommen auf die Karte. Ohne echten Streichpreis gibt es kein Rabatt-Schild.</p></div>
+      <div class="halt"><span class="nr">3</span><div class="bild"><img src="fuchs/jubelt.webp" alt="" loading="lazy"></div><h3>Du sparst</h3><p>Ein Klick bringt dich direkt zum Händler. Für dich wird nichts teurer.</p></div>
+    </div>
+  </section>
+
   <section class="wrap honest" id="transparenz"><h2>Unsere vier Regeln</h2><div class="rules">
 <div><b>Nur belegte Zahlen</b>Was der Händler nicht angibt, lassen wir weg.</div><div><b>Keine Fantasie-Rabatte</b>Prozente gibt es nur bei echtem Streichpreis.</div>
 <div><b>Preis mit Prüfdatum</b>Beim Händler nachgesehen, nicht selbst getestet.</div><div><b>Werbung ist markiert</b>Für dich wird nichts teurer.</div></div></section>
 </main>
 
+<div class="welle" aria-hidden="true"><svg viewBox="0 0 2400 70" preserveAspectRatio="none"><path d="M0 40 Q300 0 600 40 T1200 40 T1800 40 T2400 40 V70 H0Z"/></svg></div>
 <footer>
   <div class="wrap foot">
     <div class="foot-brand">
@@ -446,7 +457,7 @@ function seiteAufbauen(){
       grid.innerHTML = `
         <div class="empty-state">
           <div class="ico" aria-hidden="true">🔍</div>
-          <h3>Hier ist gerade nichts</h3>
+          <h3>Der Fuchs sucht noch</h3>
           <p>${q ? 'Für „' + esc(q) + '“ haben wir keinen Treffer.' : 'Gerade prüfen wir neue Angebote. Schau bald wieder vorbei.'}</p>
           <button type="button" id="reset"${DEALS.length?'':' hidden'}>Alle Deals zeigen</button>
         </div>`;
@@ -604,5 +615,6 @@ fetch('content/produkte.json', { cache: 'no-cache' })
 <script src="vendor/confetti.browser.js"></script>
 <script src="fx.js"></script>
 <script src="agent.js"></script>
+<script src="lebendig.js"></script>
 </body>
 </html>
