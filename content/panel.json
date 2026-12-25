@@ -1,14 +1,3 @@
 {
- "items": [
-  {
-   "id": "p-02220ae275",
-   "title": "Testartikel – Schminktisch mit großem Spiegel",
-   "category": "haushalt",
-   "price": 1800,
-   "image": "https://i.ebayimg.com/images/g/gK4AAeSwxsNqOvgv/s-l1600.webp",
-   "inStock": true,
-   "test": true,
-   "checkedAt": "2026-12-25"
-  }
- ]
+ "items": []
 }
